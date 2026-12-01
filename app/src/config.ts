@@ -35,7 +35,7 @@ export const hskTestnet = defineChain({
   nativeCurrency: { name: "HSK", symbol: "HSK", decimals: 18 },
   // VITE_RPC lets a local build talk to an anvil fork for end-to-end tests.
   rpcUrls: { default: { http: [import.meta.env.VITE_RPC ?? "https://testnet.hsk.xyz"] } },
-  blockExplorers: { default: { name: "HSK Testnet Explorer", url: "https://testnet-explorer.hsk.xyz" } },
+  blockExplorers: { default: { name: "HSK Testnet Explorer", url: "https://testnet-explorer.hskchain.net" } },
   contracts: { multicall3: { address: "0xcA11bde05977b3631167028862bE2a173976CA11" } },
   testnet: true,
 });
@@ -86,7 +86,8 @@ export function switchNet(net: Net, hash = "#/") {
 
 export const CHAIN: Chain = IS_MAINNET ? hskMainnet : hskTestnet;
 export const MAINNET = hskMainnet;
-export const TESTNET_EXPLORER = "https://testnet-explorer.hsk.xyz";
+// testnet-explorer.hsk.xyz stopped resolving in late November 2026; the HSK testnet Blockscout lives here now.
+export const TESTNET_EXPLORER = "https://testnet-explorer.hskchain.net";
 export const MAINNET_EXPLORER = "https://hsk.blockscout.com";
 export const EXPLORER = IS_MAINNET ? MAINNET_EXPLORER : TESTNET_EXPLORER;
 export const FAUCET_URL = "https://faucet.hsk.xyz/faucet";

@@ -24,8 +24,8 @@ Nov 22, with a small vault of real USDT.
    slippage against the oracle, oracle freshness and a minimum time between trades are checked by the vault after
    every rebalance. A model error, an outage or a leaked agent key cannot get past them. **Try to break the leash:**
    every vault page simulates the agent's most dangerous moves against the vault's live state with `eth_call` (no
-   wallet, no gas) and shows the contract's revert reason for each, next to a normal trade that goes through. On the
-   mainnet vault: 5 attacks blocked, the normal trade allowed.
+   wallet, no gas) and shows the contract's revert reason for each, next to a normal trade that goes through. All 5
+   attacks are blocked on the mainnet vault too.
 2. **Anyone can enforce the stop-loss.** Each position has a stop-loss from its average entry price, taken from the
    actual fills. Once it triggers, `stopOut` is permissionless: the keeper calls it every hour, but anyone can, and the
    agent cannot buy the coin back straight away. A drawdown breaker on NAV leaves the agent able only to sell until the
@@ -42,22 +42,25 @@ Nov 22, with a small vault of real USDT.
 
 ## Proof on chain
 
-- **Mainnet trades through the real HSKSwap pools:** the agent's three rebalances of the mainnet vault,
+- **Mainnet trades through the real HSKSwap pools:** the agent's four rebalances of the mainnet vault,
   [Nov 22](https://hsk.blockscout.com/tx/0x2482113665c33a55abf8ac20dff2b1730013d4cfbcb455b7628914c1558b0db5),
-  [Nov 24](https://hsk.blockscout.com/tx/0xbbe8a105f823837ce9b46f32fe15cfdf9d77a5586de03a191641d3be30f8484b) and
-  [Nov 26](https://hsk.blockscout.com/tx/0xde81712144b76d921276667130d1b0342161f42d082746c3e54f1ef46d14f07b). On the
+  [Nov 24](https://hsk.blockscout.com/tx/0xbbe8a105f823837ce9b46f32fe15cfdf9d77a5586de03a191641d3be30f8484b),
+  [Nov 26](https://hsk.blockscout.com/tx/0xde81712144b76d921276667130d1b0342161f42d082746c3e54f1ef46d14f07b) and
+  [Nov 27](https://hsk.blockscout.com/tx/0x213a45a7d2db32fd2818124cbe3bbf62456937c77539b38721be09609dca9d91). On the
   other days it found the vault on target and did not trade. On Nov 26 the model proposed 35% BTC; the agent's own
   leash lets it add at most 3 points to its rules baseline of 13.4%, so it bought up to 16.4% instead.
-- **A stop-loss that fired by itself:** on Nov 25 BTC, ETH and HSK fell through the 3% stops of the testnet community
-  vault [`0x1De2…d354`](https://superphant.github.io/leash-hsk/?net=testnet#/vault/0x1De2F712e682B7C840C23F7acE456A91EA93d354),
-  and the keeper, not the AI, sold all three:
-  [BTC](https://testnet-explorer.hsk.xyz/tx/0xb14dcf209c63965ac83dc98e6cbaec5e0652354a998bb537c2f9b004c4f098d7),
-  [ETH](https://testnet-explorer.hsk.xyz/tx/0x0cd405ae4ca9aba3c0c4ddc987aa8ebca9c38aea32ef7d214834154ea27c366e),
-  [HSK](https://testnet-explorer.hsk.xyz/tx/0x9a0a80b117efb8ebee868f47f2e94ef20234832db2b1f3d00e9dac0d7b182198).
+- **Stop-losses that fired by themselves:** the 3% stops of the testnet community vault
+  [`0x1De2…d354`](https://superphant.github.io/leash-hsk/?net=testnet#/vault/0x1De2F712e682B7C840C23F7acE456A91EA93d354)
+  have fired twice, and each time the keeper, not the AI, sold. On Nov 25 BTC, ETH and HSK fell through them:
+  [BTC](https://testnet-explorer.hskchain.net/tx/0xb14dcf209c63965ac83dc98e6cbaec5e0652354a998bb537c2f9b004c4f098d7),
+  [ETH](https://testnet-explorer.hskchain.net/tx/0x0cd405ae4ca9aba3c0c4ddc987aa8ebca9c38aea32ef7d214834154ea27c366e),
+  [HSK](https://testnet-explorer.hskchain.net/tx/0x9a0a80b117efb8ebee868f47f2e94ef20234832db2b1f3d00e9dac0d7b182198).
+  On Nov 30 BTC fell through again:
+  [BTC](https://testnet-explorer.hskchain.net/tx/0x906379c850bb33f2e63d2f81d00e8fa9122d12cc4dd9e4098e9cc11a74662344).
 - **A rule change the agent had to follow:** the owner of that vault said "Max 15% in HSK" in the chat and signed it
-  ([`setCap`](https://testnet-explorer.hsk.xyz/tx/0xbaf2f5f1b7fa1b117efad1dd0e36e7284efacea5c80719ab420f822ed2673632),
+  ([`setCap`](https://testnet-explorer.hskchain.net/tx/0xbaf2f5f1b7fa1b117efad1dd0e36e7284efacea5c80719ab420f822ed2673632),
   Nov 25 00:06 UTC) while HSK was 19.9% of the vault. The agent's next run, 15 minutes later, sold HSK to fit
-  ([`rebalance`](https://testnet-explorer.hsk.xyz/tx/0xd839cf6cd711c5d2f7b79ba28897818db4b812c0586d4d3f38a44a6d4a7d00fc)),
+  ([`rebalance`](https://testnet-explorer.hskchain.net/tx/0xd839cf6cd711c5d2f7b79ba28897818db4b812c0586d4d3f38a44a6d4a7d00fc)),
   and the leash has clipped the model's larger HSK proposals to 15% since.
 
 ## What it does
@@ -154,14 +157,14 @@ Nov 22, with a small vault of real USDT.
 
 | Contract | Address |
 |---|---|
-| LeashFactory | [`0x353ad999ddc02f7fc0876c00c643a0386e6c0b4b`](https://testnet-explorer.hsk.xyz/address/0x353ad999ddc02f7fc0876c00c643a0386e6c0b4b) |
-| SwapDesk | [`0xf43dae5250ec6462a42e5f7a1fb2b0401685a5fb`](https://testnet-explorer.hsk.xyz/address/0xf43dae5250ec6462a42e5f7a1fb2b0401685a5fb) |
-| MirrorFeedHub | [`0xc8f0aebd9963f8bb2217e8c3f57659de0f2d3a9b`](https://testnet-explorer.hsk.xyz/address/0xc8f0aebd9963f8bb2217e8c3f57659de0f2d3a9b) |
-| PoolAligner | [`0x06659271aa926a279799a513aef6c3e652b7c4cf`](https://testnet-explorer.hsk.xyz/address/0x06659271aa926a279799a513aef6c3e652b7c4cf) |
-| tUSDT faucet | [`0x4e60901ec6ac8dd9f6b8e6ff152d66966da44240`](https://testnet-explorer.hsk.xyz/address/0x4e60901ec6ac8dd9f6b8e6ff152d66966da44240) |
-| HSKSwap tHSK/tUSDT pool | [`0x435cb3e69b3c079efffDB94B0Ab97d12a3D39dfa`](https://testnet-explorer.hsk.xyz/address/0x435cb3e69b3c079efffDB94B0Ab97d12a3D39dfa) |
-| HSKSwap tWBTC/tUSDT pool | [`0xa6c3aaF23053b788cb9e8C4E29B8De1bBE27C93F`](https://testnet-explorer.hsk.xyz/address/0xa6c3aaF23053b788cb9e8C4E29B8De1bBE27C93F) |
-| HSKSwap tWETH/tUSDT pool | [`0xB0875232303b21B1F5f3E6D4958CBa3c3d595107`](https://testnet-explorer.hsk.xyz/address/0xB0875232303b21B1F5f3E6D4958CBa3c3d595107) |
+| LeashFactory | [`0x353ad999ddc02f7fc0876c00c643a0386e6c0b4b`](https://testnet-explorer.hskchain.net/address/0x353ad999ddc02f7fc0876c00c643a0386e6c0b4b) |
+| SwapDesk | [`0xf43dae5250ec6462a42e5f7a1fb2b0401685a5fb`](https://testnet-explorer.hskchain.net/address/0xf43dae5250ec6462a42e5f7a1fb2b0401685a5fb) |
+| MirrorFeedHub | [`0xc8f0aebd9963f8bb2217e8c3f57659de0f2d3a9b`](https://testnet-explorer.hskchain.net/address/0xc8f0aebd9963f8bb2217e8c3f57659de0f2d3a9b) |
+| PoolAligner | [`0x06659271aa926a279799a513aef6c3e652b7c4cf`](https://testnet-explorer.hskchain.net/address/0x06659271aa926a279799a513aef6c3e652b7c4cf) |
+| tUSDT faucet | [`0x4e60901ec6ac8dd9f6b8e6ff152d66966da44240`](https://testnet-explorer.hskchain.net/address/0x4e60901ec6ac8dd9f6b8e6ff152d66966da44240) |
+| HSKSwap tHSK/tUSDT pool | [`0x435cb3e69b3c079efffDB94B0Ab97d12a3D39dfa`](https://testnet-explorer.hskchain.net/address/0x435cb3e69b3c079efffDB94B0Ab97d12a3D39dfa) |
+| HSKSwap tWBTC/tUSDT pool | [`0xa6c3aaF23053b788cb9e8C4E29B8De1bBE27C93F`](https://testnet-explorer.hskchain.net/address/0xa6c3aaF23053b788cb9e8C4E29B8De1bBE27C93F) |
+| HSKSwap tWETH/tUSDT pool | [`0xB0875232303b21B1F5f3E6D4958CBa3c3d595107`](https://testnet-explorer.hskchain.net/address/0xB0875232303b21B1F5f3E6D4958CBa3c3d595107) |
 | Demo vault: Steady BTC (Conservative) | [`0xc6c761dB028dC29e18E5d487982A39800e2e14A2`](https://superphant.github.io/leash-hsk/#/vault/0xc6c761dB028dC29e18E5d487982A39800e2e14A2) |
 | Demo vault: Balanced Trio (Balanced) | [`0x9b2D36C0f4c492397AaB3F85addD1Fe68680f6b5`](https://superphant.github.io/leash-hsk/#/vault/0x9b2D36C0f4c492397AaB3F85addD1Fe68680f6b5) |
 | Demo vault: HSK Momentum (Aggressive) | [`0xd50Ce76BBB531EFE171f4d69F93Ab7C95A0fac26`](https://superphant.github.io/leash-hsk/#/vault/0xd50Ce76BBB531EFE171f4d69F93Ab7C95A0fac26) |
@@ -190,7 +193,9 @@ through the real pools:
 the second, on Nov 24, sold ETH $0.18 and bought BTC $0.15:
 [`0xbbe8a105…0f8484b`](https://hsk.blockscout.com/tx/0xbbe8a105f823837ce9b46f32fe15cfdf9d77a5586de03a191641d3be30f8484b);
 the third, on Nov 26, sold BTC $0.13 and bought ETH $0.11:
-[`0xde817121…d14f07b`](https://hsk.blockscout.com/tx/0xde81712144b76d921276667130d1b0342161f42d082746c3e54f1ef46d14f07b).
+[`0xde817121…d14f07b`](https://hsk.blockscout.com/tx/0xde81712144b76d921276667130d1b0342161f42d082746c3e54f1ef46d14f07b);
+the fourth, on Nov 27, bought BTC $0.12 and ETH $0.08, scaled down to fit the daily turnover budget:
+[`0x213a45a7…dca9d91`](https://hsk.blockscout.com/tx/0x213a45a7d2db32fd2818124cbe3bbf62456937c77539b38721be09609dca9d91).
 The agent key holds a few HSK for gas and can only call `rebalance`; the owner is a separate key. Before going live,
 `agent/src/deployMainnet.ts` was rehearsed on a local fork of mainnet (about 12.3M gas for the deployment, 1.0M for a
 rebalance), and the mainnet fork test (`contracts/test/Mainnet.t.sol`) creates a vault and buys WHSK through the real
@@ -234,10 +239,10 @@ that schedule, because GitHub's own cron trigger ran hours late for this reposit
   so the track record lists those ten trades but leaves them out of its hit rate and value added (on Nov 24, with
   them, the value added would have read about +$4,800 instead of about +$160). The agent now runs a keeper pass
   right before trading, and `tick.yml` keeps the keeper on time.
-- The track record does not flatter the agent. As of Nov 27 its graded calls are close to a coin flip (55 right, 58
-  wrong, 8 flat on the testnet; 3 right and 2 wrong on mainnet), trading cost the testnet vaults $1,487 on about
-  $510,000 traded compared with not trading, and against simply holding their first allocation the testnet vaults
-  are 0.01% to 2.34% behind (mainnet about 0.5%). Leash's claim is not that the agent beats the market; it is that
+- The track record does not flatter the agent. As of Dec 2 its graded calls are no better than a coin flip (76 right,
+  98 wrong, 13 flat on the testnet; 3 right and 6 wrong on mainnet), trading cost the testnet vaults $1,832 on about
+  $743,000 traded compared with not trading, and against simply holding their first allocation the testnet vaults
+  are 1.06% to 4.15% behind (mainnet about 0.7%). Leash's claim is not that the agent beats the market; it is that
   the agent cannot break its owner's rules, and that anyone can check every decision it made.
 - This is a hackathon prototype, not a financial service. The mainnet vault holds under a dollar of our own USDT; the
   app takes no deposits from the public, holds no one else's assets and collects no personal data. Offering it as a

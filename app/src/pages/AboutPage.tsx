@@ -141,8 +141,8 @@ export function AboutPage() {
           </li>
           <li>The LLM is a free, keyless open-weight model (via Pollinations). It proposes; code and the vault decide.</li>
           <li>
-            The <a href="#/record">track record</a> does not flatter the agent: its graded calls are close to a coin flip
-            so far. Leash does not claim the agent beats the market; it claims the agent cannot break its owner&apos;s
+            The <a href="#/record">track record</a> does not flatter the agent: its graded calls are no better than a coin
+            flip so far. Leash does not claim the agent beats the market; it claims the agent cannot break its owner&apos;s
             rules, and that anyone can check every decision it made.
           </li>
           <li>
