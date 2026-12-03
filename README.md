@@ -27,9 +27,9 @@ Nov 22, with a small vault of real USDT.
    wallet, no gas) and shows the contract's revert reason for each, next to a normal trade that goes through. All 5
    attacks are blocked on the mainnet vault too.
 2. **Anyone can enforce the stop-loss.** Each position has a stop-loss from its average entry price, taken from the
-   actual fills. Once it triggers, `stopOut` is permissionless: the keeper calls it every hour, but anyone can, and the
-   agent cannot buy the coin back straight away. A drawdown breaker on NAV leaves the agent able only to sell until the
-   owner resets it.
+   actual fills. Once it triggers, `stopOut` is permissionless: the keeper calls it every hour on the testnet and once a
+   day on mainnet, but anyone can at any time, and the agent cannot buy the coin back straight away. A drawdown breaker
+   on NAV leaves the agent able only to sell until the owner resets it.
 3. **Every decision can be checked.** The agent publishes the rationale for each rebalance (signals, a rules
    baseline, the LLM's proposal, the final weights and every place the leash pulled) and commits its keccak256 in the
    vault's `Rebalanced` event; the app re-hashes it. The [track record](https://superphant.github.io/leash-hsk/#/record)
@@ -49,14 +49,28 @@ Nov 22, with a small vault of real USDT.
   [Nov 27](https://hsk.blockscout.com/tx/0x213a45a7d2db32fd2818124cbe3bbf62456937c77539b38721be09609dca9d91). On the
   other days it found the vault on target and did not trade. On Nov 26 the model proposed 35% BTC; the agent's own
   leash lets it add at most 3 points to its rules baseline of 13.4%, so it bought up to 16.4% instead.
-- **Stop-losses that fired by themselves:** the 3% stops of the testnet community vault
+- **A stop-loss on mainnet, with no AI involved:** on Dec 3, as BTC fell, the mainnet vault's BTC crossed its 12% stop
+  at 13:20 UTC, and the daily keeper pass sold the position at 14:38 UTC, 14.1% below its average entry
+  ([`stopOut`](https://hsk.blockscout.com/tx/0xe1eb3c0c42ba8707cada24adbe77f11e89048a4365c3b982b896b0c687a6db50)).
+  The vault then blocked buying BTC back for 4 hours (its cooldown). See the honest note below on why it sold below
+  the stop.
+- **Stop-losses that fired by themselves on the testnet:** the 3% stops of the community vault
   [`0x1De2…d354`](https://superphant.github.io/leash-hsk/?net=testnet#/vault/0x1De2F712e682B7C840C23F7acE456A91EA93d354)
-  have fired twice, and each time the keeper, not the AI, sold. On Nov 25 BTC, ETH and HSK fell through them:
+  have fired on three days, and each time the keeper, not the AI, sold. On Nov 25 BTC, ETH and HSK fell through them:
   [BTC](https://testnet-explorer.hskchain.net/tx/0xb14dcf209c63965ac83dc98e6cbaec5e0652354a998bb537c2f9b004c4f098d7),
   [ETH](https://testnet-explorer.hskchain.net/tx/0x0cd405ae4ca9aba3c0c4ddc987aa8ebca9c38aea32ef7d214834154ea27c366e),
   [HSK](https://testnet-explorer.hskchain.net/tx/0x9a0a80b117efb8ebee868f47f2e94ef20234832db2b1f3d00e9dac0d7b182198).
   On Nov 30 BTC fell through again:
   [BTC](https://testnet-explorer.hskchain.net/tx/0x906379c850bb33f2e63d2f81d00e8fa9122d12cc4dd9e4098e9cc11a74662344).
+  On Dec 3, in the crash, all three fired again
+  ([BTC](https://testnet-explorer.hskchain.net/tx/0x48f6c47592e1e9092d999d696ab7f9b1f03a4244a3b784760173bdb81a34d4e5),
+  [ETH](https://testnet-explorer.hskchain.net/tx/0xb1f7832219cad40341cf97fe8e9edf2e5096c390893f09cbab74857c522e2894),
+  [HSK](https://testnet-explorer.hskchain.net/tx/0xf17813dabdc9dbef60de573422193301ddf365ac6a9628115dae362db1dab7c9)),
+  and so did the 8% stops of the Steady BTC demo vault
+  ([BTC](https://testnet-explorer.hskchain.net/tx/0x56426be351dc1d119872123977d9530ea70ac25024adf9c9b76b1580ca22353d),
+  [ETH](https://testnet-explorer.hskchain.net/tx/0xe4b1e913103d1d0ec8d1a670f7879487a79635c2aa34670a57b68f870cc288e9))
+  and the 12% BTC stop of Balanced Trio
+  ([BTC](https://testnet-explorer.hskchain.net/tx/0xcc6a71bef023a6641323bb5849b460b524b2f2633301fcf1e8a1840b22f53854)).
 - **A rule change the agent had to follow:** the owner of that vault said "Max 15% in HSK" in the chat and signed it
   ([`setCap`](https://testnet-explorer.hskchain.net/tx/0xbaf2f5f1b7fa1b117efad1dd0e36e7284efacea5c80719ab420f822ed2673632),
   Nov 25 00:06 UTC) while HSK was 19.9% of the vault. The agent's next run, 15 minutes later, sold HSK to fit
@@ -241,11 +255,15 @@ that schedule, because GitHub's own cron trigger ran hours late for this reposit
   so the track record lists those ten trades but leaves them out of its hit rate and value added (on Nov 24, with
   them, the value added would have read about +$4,800 instead of about +$160). The agent now runs a keeper pass
   right before trading, and `tick.yml` keeps the keeper on time.
-- The track record does not flatter the agent. As of Dec 2 its graded calls are no better than a coin flip (76 right,
-  98 wrong, 13 flat on the testnet; 3 right and 6 wrong on mainnet), trading cost the testnet vaults $1,832 on about
-  $743,000 traded compared with not trading, and against simply holding their first allocation the testnet vaults
-  are 1.06% to 4.15% behind (mainnet about 0.7%). Leash's claim is not that the agent beats the market; it is that
-  the agent cannot break its owner's rules, and that anyone can check every decision it made.
+- On mainnet the keeper pass runs once a day, right before the agent (14:29 UTC), so a stop can fill below its level.
+  On Dec 3 the vault's BTC crossed its 12% stop at 13:20 UTC and was sold at the 14:38 UTC pass, 14.1% below entry.
+  `stopOut` is permissionless, so anyone could have sold it sooner; a production deployment would run the keeper
+  continuously.
+- The track record does not flatter the agent. As of Dec 4 its graded calls are no better than a coin flip (90 right,
+  107 wrong, 16 flat on the testnet; 3 right and 6 wrong among the agent's mainnet trades), and against simply holding
+  their first allocation the four testnet vaults are 1.0% to 3.6% behind (mainnet about 3.4%). Leash's claim is not
+  that the agent beats the market; it is that the agent cannot break its owner's rules, and that anyone can check every
+  decision it made.
 - This is a hackathon prototype, not a financial service. The mainnet vault holds under a dollar of our own USDT; the
   app takes no deposits from the public, holds no one else's assets and collects no personal data. Offering it as a
   service in Korea or elsewhere would need its own legal review.

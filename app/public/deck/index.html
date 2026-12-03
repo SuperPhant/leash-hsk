@@ -58,6 +58,8 @@ li { margin: 0 0 calc(var(--u) * .65); }
 .grow { flex: 1; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 2.4); }
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 1.8); }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 1.5); }
+.grid4 .card { padding: calc(var(--u) * 1.4) calc(var(--u) * 1.5); }
 .card {
   background: var(--panel); border: 1px solid var(--line); border-radius: calc(var(--u) * .9);
   padding: calc(var(--u) * 1.5) calc(var(--u) * 1.7);
@@ -192,7 +194,7 @@ li { margin: 0 0 calc(var(--u) * .65); }
     <div class="arrow" style="grid-column:2;grid-row:1">&rarr;<small>sets rules, pauses, withdraws</small></div>
     <div class="box" style="grid-column:1;grid-row:2"><b>AI agent</b>rules baseline + LLM review</div>
     <div class="arrow" style="grid-column:2;grid-row:2">&rarr;<small><code>rebalance()</code>, the only call its key can make</small></div>
-    <div class="box" style="grid-column:1;grid-row:3"><b>Keeper or anyone</b>checks hourly</div>
+    <div class="box" style="grid-column:1;grid-row:3"><b>Keeper or anyone</b>hourly on testnet, daily on mainnet</div>
     <div class="arrow" style="grid-column:2;grid-row:3">&rarr;<small><code>stopOut()</code> once a stop or the breaker triggers</small></div>
     <div class="box vault tall" style="grid-column:3;grid-row:1 / 4"><b>LeashVault</b>holds the money<br>one per owner, from LeashFactory<br>re-checks every rule after each rebalance</div>
     <div class="arrow" style="grid-column:4;grid-row:2">&rarr;<small>every swap</small></div>
@@ -214,9 +216,10 @@ li { margin: 0 0 calc(var(--u) * .65); }
 <div class="frame">
   <p class="kicker">Proof on chain &middot; HSK Chain mainnet</p>
   <h2>Real USDT, real HSKSwap pools, since 22 November.</h2>
-  <div class="grid3">
+  <div class="grid4">
     <div class="card"><div class="big">4</div><p class="small">agent rebalances through the real pools: <a href="https://hsk.blockscout.com/tx/0x2482113665c33a55abf8ac20dff2b1730013d4cfbcb455b7628914c1558b0db5" target="_blank" rel="noopener">22</a>, <a href="https://hsk.blockscout.com/tx/0xbbe8a105f823837ce9b46f32fe15cfdf9d77a5586de03a191641d3be30f8484b" target="_blank" rel="noopener">24</a>, <a href="https://hsk.blockscout.com/tx/0xde81712144b76d921276667130d1b0342161f42d082746c3e54f1ef46d14f07b" target="_blank" rel="noopener">26</a> and <a href="https://hsk.blockscout.com/tx/0x213a45a7d2db32fd2818124cbe3bbf62456937c77539b38721be09609dca9d91" target="_blank" rel="noopener">27</a> Nov. On the other days the vault was on target, so it did not trade.</p></div>
-    <div class="card"><div class="big">5 / 5</div><p class="small">attacks blocked on the mainnet vault, each with the contract's revert reason, simulated live with <code>eth_call</code> on its page: no wallet, no gas.</p></div>
+    <div class="card hl"><div class="big">1</div><p class="small">stop-loss on its own: on 3 Dec BTC fell through the vault's 12% stop, and the daily keeper pass <a href="https://hsk.blockscout.com/tx/0xe1eb3c0c42ba8707cada24adbe77f11e89048a4365c3b982b896b0c687a6db50" target="_blank" rel="noopener">sold it</a>. No AI involved.</p></div>
+    <div class="card"><div class="big">5 / 5</div><p class="small">attacks blocked on the mainnet vault, each with the contract's revert reason, simulated live with <code>eth_call</code>: no wallet, no gas.</p></div>
     <div class="card"><div class="big">4 / 4</div><p class="small">mainnet rationales fetched, re-hashed in the browser and matched to the hash the vault stored.</p></div>
   </div>
   <div class="grow"></div>
@@ -232,7 +235,7 @@ li { margin: 0 0 calc(var(--u) * .65); }
   <div class="grid3">
     <div class="card">
       <h3>Stop-losses, no AI needed</h3>
-      <p class="small">The 3% stops of the testnet community vault fired on 25 Nov (<a href="https://testnet-explorer.hskchain.net/tx/0xb14dcf209c63965ac83dc98e6cbaec5e0652354a998bb537c2f9b004c4f098d7" target="_blank" rel="noopener">BTC</a>, <a href="https://testnet-explorer.hskchain.net/tx/0x0cd405ae4ca9aba3c0c4ddc987aa8ebca9c38aea32ef7d214834154ea27c366e" target="_blank" rel="noopener">ETH</a>, <a href="https://testnet-explorer.hskchain.net/tx/0x9a0a80b117efb8ebee868f47f2e94ef20234832db2b1f3d00e9dac0d7b182198" target="_blank" rel="noopener">HSK</a>) and on 30 Nov (<a href="https://testnet-explorer.hskchain.net/tx/0x906379c850bb33f2e63d2f81d00e8fa9122d12cc4dd9e4098e9cc11a74662344" target="_blank" rel="noopener">BTC</a>). The keeper sold, not the AI. <code>stopOut</code> is open to anyone.</p>
+      <p class="small">On 3 Dec, in the crash, stops fired on mainnet (BTC, previous slide) and six times across three testnet vaults. The 3% stops of the testnet community vault had already fired on 25 Nov (<a href="https://testnet-explorer.hskchain.net/tx/0xb14dcf209c63965ac83dc98e6cbaec5e0652354a998bb537c2f9b004c4f098d7" target="_blank" rel="noopener">BTC</a>, <a href="https://testnet-explorer.hskchain.net/tx/0x0cd405ae4ca9aba3c0c4ddc987aa8ebca9c38aea32ef7d214834154ea27c366e" target="_blank" rel="noopener">ETH</a>, <a href="https://testnet-explorer.hskchain.net/tx/0x9a0a80b117efb8ebee868f47f2e94ef20234832db2b1f3d00e9dac0d7b182198" target="_blank" rel="noopener">HSK</a>) and 30 Nov (<a href="https://testnet-explorer.hskchain.net/tx/0x906379c850bb33f2e63d2f81d00e8fa9122d12cc4dd9e4098e9cc11a74662344" target="_blank" rel="noopener">BTC</a>). The keeper sold, not the AI. <code>stopOut</code> is open to anyone.</p>
     </div>
     <div class="card">
       <h3>A rule the agent had to follow</h3>
@@ -262,7 +265,7 @@ li { margin: 0 0 calc(var(--u) * .65); }
   <div class="grid2">
     <div>
       <ul>
-        <li>For each rebalance the agent publishes its rationale: the signals, the rules baseline, the LLM's proposal, the final weights and every place the leash pulled. Its keccak256 goes on chain; the app fetches the note and re-hashes it: <strong>107 of 107</strong> on testnet and <strong>4 of 4</strong> on mainnet match.</li>
+        <li>For each rebalance the agent publishes its rationale: the signals, the rules baseline, the LLM's proposal, the final weights and every place the leash pulled. Its keccak256 goes on chain; the app fetches the note and re-hashes it: <strong>108 of 108</strong> on testnet and <strong>4 of 4</strong> on mainnet match (4 Dec).</li>
         <li>The track record grades every trade 24 hours later against the vault's own oracle, from chain data alone, mainnet trades included.</li>
       </ul>
     </div>
@@ -284,16 +287,16 @@ li { margin: 0 0 calc(var(--u) * .65); }
   <h2>No better than a coin flip so far, and the record page says so.</h2>
   <div class="grid2">
     <div>
-      <p class="small mute">Testnet: 216 trades graded 24 hours later</p>
-      <div class="bar"><span class="r" style="width:40.3%">83 right</span><span class="w" style="width:51.9%">107 wrong</span><span class="f" style="width:7.8%">16</span></div>
-      <div class="legend"><span>44% hit rate</span><span>16 flat</span></div>
-      <p class="small" style="margin-top:calc(var(--u) * 1.6)">Trading cost the testnet vaults <strong>$2,238</strong> on $836,459 traded, compared with not trading.</p>
-      <p class="small">Mainnet: <strong>3 of 9</strong> trades right; the vault is about 3% behind simply holding.</p>
+      <p class="small mute">Testnet: 223 trades graded 24 hours later</p>
+      <div class="bar"><span class="r" style="width:42.3%">90 right</span><span class="w" style="width:50.2%">107 wrong</span><span class="f" style="width:7.5%">16</span></div>
+      <div class="legend"><span>46% hit rate</span><span>16 flat</span></div>
+      <p class="small" style="margin-top:calc(var(--u) * 1.6)">Against simply holding their first allocation, all four testnet vaults are behind, by 1.0% to 3.6%.</p>
+      <p class="small">Mainnet: <strong>3 of 9</strong> agent trades right; the vault is about 3% behind simply holding.</p>
     </div>
     <div class="card hl">
       <h3>What Leash claims, and what it does not</h3>
       <p class="small">It does <strong>not</strong> claim the agent beats the market.</p>
-      <p class="small">It claims the agent <strong>cannot break its owner's rules</strong>, and that anyone can check every decision it made. The record shows exactly that: every loss stayed inside the rules, and every trade is public and graded.</p>
+      <p class="small">It claims the agent <strong>cannot break its owner's rules</strong>, and that anyone can check every decision it made. The record shows exactly that: no trade broke a rule, and every trade is public and graded.</p>
       <p class="tiny mute">Ten testnet trades made on 21 Nov on stale prices are listed but left out of the totals; since then the agent refreshes prices right before every trade.</p>
     </div>
   </div>
@@ -334,7 +337,7 @@ li { margin: 0 0 calc(var(--u) * .65); }
   <div class="grid2">
     <div>
       <p>A one-person studio. We build with AI coding assistants (GitHub Copilot) and say so. The agent's model comes from a free public endpoint (Pollinations): <span style="white-space:nowrap">gpt-oss-20b</span> until 27 Nov, then a model it reports as <span style="white-space:nowrap">gpt-6-luna-classic</span>. It only proposes; code and the vault decide.</p>
-      <p class="small">Also built in November: <strong>Leash</strong> and <strong>Bell</strong> for Base's Stocks Maxxing quest, and <strong>Bell Guard</strong> on Reactive Network, which repays a stock loan within about 2 seconds of a falling price and has done so 5 times on live prices.</p>
+      <p class="small">Also built in November: <strong>Leash</strong> and <strong>Bell</strong> for Base's Stocks Maxxing quest, and <strong>Bell Guard</strong> on Reactive Network, which repays a stock loan within about 2 seconds of a falling price and has done so 6 times on live prices.</p>
       <p class="tiny mute">A hackathon prototype, not a financial service: no public deposits, no personal data.</p>
     </div>
     <div class="card">
