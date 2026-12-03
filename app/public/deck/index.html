@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leash for HSK Chain: pitch deck (Demo Day, HSK Chain Horizon Seoul)</title>
+<meta name="description" content="Leash: an AI trading agent that cannot break your rules, because the rules live in the vault that holds the money. Live on HSK Chain mainnet since 22 November.">
+<style>
+:root {
+  --u: min(1vw, calc(100vh * 16 / 900));
+  --bg: #0b1110;
+  --panel: #121c19;
+  --line: #24342f;
+  --ink: #e9f2ee;
+  --mute: #93aaa2;
+  --green: #3ad38a;
+  --green-dim: #18412f;
+  --red: #ff8a7a;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scroll-snap-type: y mandatory; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); counter-reset: slide;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+a { color: var(--green); text-decoration: none; border-bottom: 1px solid rgba(58, 211, 138, .35); }
+code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .92em; color: #c9f5de; }
+.slide {
+  width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center;
+  scroll-snap-align: start; counter-increment: slide;
+}
+.frame {
+  position: relative; width: calc(var(--u) * 100); height: calc(var(--u) * 56.25); overflow: hidden;
+  padding: calc(var(--u) * 4) calc(var(--u) * 5) calc(var(--u) * 5.2);
+  display: flex; flex-direction: column; font-size: calc(var(--u) * 1.7); line-height: 1.38;
+  background: radial-gradient(120% 90% at 100% 0%, #12241d 0%, var(--bg) 55%);
+  border-bottom: 1px solid var(--line);
+}
+.frame::before, .frame::after {
+  position: absolute; bottom: calc(var(--u) * 2); font-size: calc(var(--u) * 1.1); color: var(--mute);
+}
+.frame::before { content: "Leash for HSK Chain \00B7  Phant Studio"; left: calc(var(--u) * 5); }
+.frame::after { content: counter(slide) " / 10"; right: calc(var(--u) * 5); }
+.kicker {
+  margin: 0 0 calc(var(--u) * .9); color: var(--green); font-weight: 650;
+  font-size: calc(var(--u) * 1.2); letter-spacing: .14em; text-transform: uppercase;
+}
+h1 { margin: 0; font-size: calc(var(--u) * 7.2); line-height: 1; letter-spacing: -.03em; }
+h2 { margin: 0 0 calc(var(--u) * 2.2); font-size: calc(var(--u) * 3.2); line-height: 1.12; letter-spacing: -.012em; }
+h3 { margin: 0 0 calc(var(--u) * .6); font-size: calc(var(--u) * 1.85); line-height: 1.2; }
+p { margin: 0 0 calc(var(--u) * 1.1); }
+ul, ol { margin: 0; padding-left: 1.15em; }
+li { margin: 0 0 calc(var(--u) * .65); }
+.mute { color: var(--mute); }
+.small { font-size: calc(var(--u) * 1.32); }
+.tiny { font-size: calc(var(--u) * 1.12); }
+.grow { flex: 1; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 2.4); }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 1.8); }
+.card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: calc(var(--u) * .9);
+  padding: calc(var(--u) * 1.5) calc(var(--u) * 1.7);
+}
+.card.hl { border-color: var(--green); background: linear-gradient(180deg, #13261f, var(--panel)); }
+.big { font-size: calc(var(--u) * 4.4); font-weight: 750; line-height: 1; color: var(--green); margin-bottom: calc(var(--u) * .6); }
+.pills { display: flex; flex-wrap: wrap; gap: calc(var(--u) * .9); margin: calc(var(--u) * 2.4) 0; }
+.pill {
+  border: 1px solid var(--green-dim); background: #0f1f19; color: #c9f5de; border-radius: 999px;
+  padding: calc(var(--u) * .45) calc(var(--u) * 1.3); font-size: calc(var(--u) * 1.35);
+}
+.wordmark { display: flex; align-items: center; gap: calc(var(--u) * 2); }
+.dot {
+  width: calc(var(--u) * 5.6); height: calc(var(--u) * 5.6); border-radius: calc(var(--u) * 1.4);
+  background: #0f1d18; border: calc(var(--u) * .35) solid var(--green); position: relative; flex: none;
+}
+.dot::after {
+  content: ""; position: absolute; left: 22%; top: 22%; width: 56%; height: 56%; border-radius: 50%;
+  border: calc(var(--u) * .35) solid var(--green); border-right-color: transparent; transform: rotate(-35deg);
+}
+.lead { font-size: calc(var(--u) * 2.35); line-height: 1.3; max-width: calc(var(--u) * 78); margin-top: calc(var(--u) * 2.2); }
+.links { display: flex; flex-wrap: wrap; gap: calc(var(--u) * .6) calc(var(--u) * 2.4); font-size: calc(var(--u) * 1.4); }
+.hint { position: absolute; top: calc(var(--u) * 1.6); right: calc(var(--u) * 5); margin: 0; font-size: calc(var(--u) * 1.05); color: var(--mute); }
+.rules { columns: 2; column-gap: calc(var(--u) * 2.4); }
+.rules li { break-inside: avoid; }
+.box {
+  background: var(--panel); border: 1px solid var(--line); border-radius: calc(var(--u) * .7);
+  padding: calc(var(--u) * .9) calc(var(--u) * 1.1); text-align: center; font-size: calc(var(--u) * 1.3); line-height: 1.25;
+}
+.box b { display: block; font-size: calc(var(--u) * 1.6); margin-bottom: calc(var(--u) * .25); }
+.box.vault { border-color: var(--green); background: #13261f; }
+.arrow { color: var(--green); font-size: calc(var(--u) * 2.2); text-align: center; line-height: 1; }
+.arrow small { display: block; color: var(--mute); font-size: calc(var(--u) * 1.02); max-width: calc(var(--u) * 11); margin-top: calc(var(--u) * .3); line-height: 1.2; }
+.bar { display: flex; height: calc(var(--u) * 3.2); border-radius: calc(var(--u) * .6); overflow: hidden; margin: calc(var(--u) * 1) 0 calc(var(--u) * .7); }
+.bar span { display: flex; align-items: center; justify-content: center; font-size: calc(var(--u) * 1.3); font-weight: 650; color: #08110e; white-space: nowrap; }
+.bar .r { background: var(--green); }
+.bar .w { background: var(--red); }
+.bar .f { background: #7f918b; }
+.legend { display: flex; gap: calc(var(--u) * 2); font-size: calc(var(--u) * 1.25); color: var(--mute); }
+.quote { border-left: calc(var(--u) * .35) solid var(--green); padding-left: calc(var(--u) * 1.6); font-size: calc(var(--u) * 2); line-height: 1.32; }
+.roomy { font-size: calc(var(--u) * 2.05); }
+.roomy .small { font-size: calc(var(--u) * 1.62); }
+.roomy .tiny { font-size: calc(var(--u) * 1.34); }
+.roomy h3 { font-size: calc(var(--u) * 2.15); }
+.roomy .card { padding: calc(var(--u) * 2) calc(var(--u) * 2.1); }
+.arch {
+  display: grid; grid-template-columns: 1fr auto 1.15fr auto 1.05fr auto .95fr; grid-template-rows: repeat(3, auto);
+  gap: calc(var(--u) * 1.1) calc(var(--u) * .9); align-items: center;
+}
+.box.tall { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  :root { --u: 12.8px; }
+  html { scroll-snap-type: none; }
+  .slide { width: 1280px; height: 720px; break-after: page; page-break-after: always; }
+  .frame { border-bottom: 0; }
+  .hint { display: none; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<section class="slide" id="title">
+<div class="frame">
+  <p class="hint">Scroll, or press Space or &darr;, for the next slide. To save a PDF: Print &rarr; Save as PDF (one slide per page).</p>
+  <p class="kicker">HSK Chain Horizon Hackathon Seoul &middot; AI Agent Trading</p>
+  <div class="wordmark"><div class="dot"></div><h1>Leash</h1></div>
+  <p class="lead">An AI trading agent that <strong>cannot break your rules</strong>, because the rules live in the vault that holds the money.</p>
+  <div class="pills">
+    <span class="pill">Live on HSK Chain mainnet since 22 Nov</span>
+    <span class="pill">Trades HSK, BTC and ETH through HSKSwap</span>
+    <span class="pill">Every decision checkable on chain</span>
+  </div>
+  <div class="grow"></div>
+  <div class="links">
+    <a href="https://superphant.github.io/leash-hsk/" target="_blank" rel="noopener">App: superphant.github.io/leash-hsk</a>
+    <a href="https://superphant.github.io/leash-hsk/demo.mp4" target="_blank" rel="noopener">Demo video (2:44)</a>
+    <a href="https://github.com/SuperPhant/leash-hsk" target="_blank" rel="noopener">github.com/SuperPhant/leash-hsk</a>
+  </div>
+</div>
+</section>
+
+<section class="slide" id="problem">
+<div class="frame">
+  <p class="kicker">The problem</p>
+  <h2>Giving an AI agent a trading key today means giving it the whole wallet.</h2>
+  <div class="grid3">
+    <div class="card"><h3>Rules in a prompt are only suggestions</h3><p class="small">A bad model output, a bug or a leaked key, and nothing stands between the agent and the money.</p></div>
+    <div class="card"><h3>Stop-losses need the bot to be alive</h3><p class="small">If the bot is down or confused when the market falls, nobody sells.</p></div>
+    <div class="card"><h3>Nobody can check why it traded</h3><p class="small">Owners see the trades, not the reasons, and cannot tell skill from luck.</p></div>
+  </div>
+  <div class="grow"></div>
+  <p class="quote">So people either do not let AI trade for them, or they let it and hope.</p>
+</div>
+</section>
+
+<section class="slide" id="idea">
+<div class="frame roomy">
+  <p class="kicker">The idea</p>
+  <h2>Put the leash in the vault, not in the prompt.</h2>
+  <div class="grid2">
+    <div>
+      <p>The <strong>vault</strong> holds the money. The agent's key can call <strong>one</strong> function, <code>rebalance()</code>.</p>
+      <p>After every rebalance the vault re-checks all of the owner's rules. Break one and the <strong>whole transaction reverts</strong>.</p>
+      <p>The agent can never withdraw. The owner can change the rules, pause the agent and withdraw at any time.</p>
+      <p class="small mute">Owners set rules in plain words in the chat, such as &ldquo;Max 15% in HSK&rdquo;. Each change is shown as a diff and is a transaction they sign.</p>
+    </div>
+    <div class="card hl">
+      <h3>Rules on the live mainnet vault</h3>
+      <ul class="small rules">
+        <li>Caps: BTC 40%, ETH 35%, HSK 25%</li>
+        <li>Cash floor: 15%</li>
+        <li>Daily turnover budget</li>
+        <li>Minimum time between trades</li>
+        <li>Price fresh and within 2% of the oracle</li>
+        <li>Stop-loss: 12% per position</li>
+        <li>Drawdown breaker: 20% of NAV</li>
+        <li>No buying back right after a stop</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" id="how">
+<div class="frame">
+  <p class="kicker">How it works</p>
+  <h2>The AI proposes; the contracts decide.</h2>
+  <div class="arch">
+    <div class="box" style="grid-column:1;grid-row:1"><b>Owner</b>chat + wallet</div>
+    <div class="arrow" style="grid-column:2;grid-row:1">&rarr;<small>sets rules, pauses, withdraws</small></div>
+    <div class="box" style="grid-column:1;grid-row:2"><b>AI agent</b>rules baseline + LLM review</div>
+    <div class="arrow" style="grid-column:2;grid-row:2">&rarr;<small><code>rebalance()</code>, the only call its key can make</small></div>
+    <div class="box" style="grid-column:1;grid-row:3"><b>Keeper or anyone</b>checks hourly</div>
+    <div class="arrow" style="grid-column:2;grid-row:3">&rarr;<small><code>stopOut()</code> once a stop or the breaker triggers</small></div>
+    <div class="box vault tall" style="grid-column:3;grid-row:1 / 4"><b>LeashVault</b>holds the money<br>one per owner, from LeashFactory<br>re-checks every rule after each rebalance</div>
+    <div class="arrow" style="grid-column:4;grid-row:2">&rarr;<small>every swap</small></div>
+    <div class="box" style="grid-column:5;grid-row:1"><b>TwapFeed</b>30-min TWAP of each pool; APRO as reference</div>
+    <div class="box" style="grid-column:5;grid-row:2"><b>SwapDesk</b>prices trades with TwapFeed; refuses if a pool is over 2% off</div>
+    <div class="arrow" style="grid-column:6;grid-row:1">&larr;<small>reads the pools</small></div>
+    <div class="arrow" style="grid-column:6;grid-row:2">&rarr;<small>SwapRouter02</small></div>
+    <div class="box tall" style="grid-column:7;grid-row:1 / 3"><b>HSKSwap</b>HSK, BTC and ETH / USDT pools</div>
+  </div>
+  <div class="grow"></div>
+  <ul class="small">
+    <li>The agent builds a rules baseline (inverse-volatility sizing, trend tilt, downtrend filter) and asks an LLM to review it. Then it applies a leash of its own: the model may always cut a weight, but may add only a few points above the baseline.</li>
+    <li>Each rebalance commits the keccak256 of its written rationale in the vault's <code>Rebalanced</code> event. Agent and keeper run on GitHub Actions: testnet vaults every 4 hours, the mainnet vault once a day.</li>
+  </ul>
+</div>
+</section>
+
+<section class="slide" id="mainnet">
+<div class="frame">
+  <p class="kicker">Proof on chain &middot; HSK Chain mainnet</p>
+  <h2>Real USDT, real HSKSwap pools, since 22 November.</h2>
+  <div class="grid3">
+    <div class="card"><div class="big">4</div><p class="small">agent rebalances through the real pools: <a href="https://hsk.blockscout.com/tx/0x2482113665c33a55abf8ac20dff2b1730013d4cfbcb455b7628914c1558b0db5" target="_blank" rel="noopener">22</a>, <a href="https://hsk.blockscout.com/tx/0xbbe8a105f823837ce9b46f32fe15cfdf9d77a5586de03a191641d3be30f8484b" target="_blank" rel="noopener">24</a>, <a href="https://hsk.blockscout.com/tx/0xde81712144b76d921276667130d1b0342161f42d082746c3e54f1ef46d14f07b" target="_blank" rel="noopener">26</a> and <a href="https://hsk.blockscout.com/tx/0x213a45a7d2db32fd2818124cbe3bbf62456937c77539b38721be09609dca9d91" target="_blank" rel="noopener">27</a> Nov. On the other days the vault was on target, so it did not trade.</p></div>
+    <div class="card"><div class="big">5 / 5</div><p class="small">attacks blocked on the mainnet vault, each with the contract's revert reason, simulated live with <code>eth_call</code> on its page: no wallet, no gas.</p></div>
+    <div class="card"><div class="big">4 / 4</div><p class="small">mainnet rationales fetched, re-hashed in the browser and matched to the hash the vault stored.</p></div>
+  </div>
+  <div class="grow"></div>
+  <p class="quote">On 26 Nov the model asked for 35% BTC. The agent's own leash allows at most 3 points over its rules baseline of 13.4%, so it bought up to 16.4%.</p>
+  <p class="tiny mute">Vault <a href="https://hsk.blockscout.com/address/0xa813772199915f36e74d636db7D7cFB2ED36D7DB" target="_blank" rel="noopener">0xa813772199915f36e74d636db7D7cFB2ED36D7DB</a> &middot; factory <a href="https://hsk.blockscout.com/address/0xaae1642d99d83a3cd6e05b0c14fd2d5fa2b6f1a9" target="_blank" rel="noopener">0xaae1642d&hellip;6f1a9</a> &middot; every contract verified on HSK Blockscout and Sourcify &middot; the vault holds under a dollar of our own USDT: a live proof, not a fund.</p>
+</div>
+</section>
+
+<section class="slide" id="held">
+<div class="frame roomy">
+  <p class="kicker">The leash held</p>
+  <h2>Stops fired on their own, a rule change was obeyed, and attacks revert.</h2>
+  <div class="grid3">
+    <div class="card">
+      <h3>Stop-losses, no AI needed</h3>
+      <p class="small">The 3% stops of the testnet community vault fired on 25 Nov (<a href="https://testnet-explorer.hskchain.net/tx/0xb14dcf209c63965ac83dc98e6cbaec5e0652354a998bb537c2f9b004c4f098d7" target="_blank" rel="noopener">BTC</a>, <a href="https://testnet-explorer.hskchain.net/tx/0x0cd405ae4ca9aba3c0c4ddc987aa8ebca9c38aea32ef7d214834154ea27c366e" target="_blank" rel="noopener">ETH</a>, <a href="https://testnet-explorer.hskchain.net/tx/0x9a0a80b117efb8ebee868f47f2e94ef20234832db2b1f3d00e9dac0d7b182198" target="_blank" rel="noopener">HSK</a>) and on 30 Nov (<a href="https://testnet-explorer.hskchain.net/tx/0x906379c850bb33f2e63d2f81d00e8fa9122d12cc4dd9e4098e9cc11a74662344" target="_blank" rel="noopener">BTC</a>). The keeper sold, not the AI. <code>stopOut</code> is open to anyone.</p>
+    </div>
+    <div class="card">
+      <h3>A rule the agent had to follow</h3>
+      <p class="small">The owner typed &ldquo;Max 15% in HSK&rdquo; and signed it (<a href="https://testnet-explorer.hskchain.net/tx/0xbaf2f5f1b7fa1b117efad1dd0e36e7284efacea5c80719ab420f822ed2673632" target="_blank" rel="noopener">setCap</a>, 25 Nov) while HSK was 19.9% of the vault. The agent's next run, 15 minutes later, <a href="https://testnet-explorer.hskchain.net/tx/0xd839cf6cd711c5d2f7b79ba28897818db4b812c0586d4d3f38a44a6d4a7d00fc" target="_blank" rel="noopener">sold HSK to fit</a>.</p>
+    </div>
+    <div class="card">
+      <h3>Try to break the leash</h3>
+      <p class="small">Every vault page runs the agent's most dangerous moves against the vault's live state:</p>
+      <ul class="tiny">
+        <li>push a coin past its cap</li>
+        <li>spend all the cash at once</li>
+        <li>trade on a frozen price (testnet)</li>
+        <li>buy back right after a stop-loss</li>
+        <li>keep buying through a crash</li>
+        <li>send the funds to itself</li>
+      </ul>
+      <p class="tiny mute">Each reverts with the contract's reason.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" id="audit">
+<div class="frame roomy">
+  <p class="kicker">Auditable by anyone</p>
+  <h2>Every decision can be checked, in your own browser.</h2>
+  <div class="grid2">
+    <div>
+      <ul>
+        <li>For each rebalance the agent publishes its rationale: the signals, the rules baseline, the LLM's proposal, the final weights and every place the leash pulled. Its keccak256 goes on chain; the app fetches the note and re-hashes it: <strong>107 of 107</strong> on testnet and <strong>4 of 4</strong> on mainnet match.</li>
+        <li>The track record grades every trade 24 hours later against the vault's own oracle, from chain data alone, mainnet trades included.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Talk to your vault</h3>
+      <ul class="small">
+        <li>&ldquo;How am I doing?&rdquo; &rarr; live positions, average entry, stop level, unrealised PnL</li>
+        <li>&ldquo;Why did you trade?&rdquo; &rarr; the agent's own rationale, checked against its on-chain hash</li>
+        <li>&ldquo;Max 15% in HSK&rdquo;, &ldquo;trade at most every 8 hours&rdquo;, &ldquo;I'm worried about a crash&rdquo; &rarr; a rule change, clamped to what the contract accepts, for the owner to sign</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" id="record">
+<div class="frame roomy">
+  <p class="kicker">Track record, honestly &middot; as of 4 December</p>
+  <h2>No better than a coin flip so far, and the record page says so.</h2>
+  <div class="grid2">
+    <div>
+      <p class="small mute">Testnet: 216 trades graded 24 hours later</p>
+      <div class="bar"><span class="r" style="width:40.3%">83 right</span><span class="w" style="width:51.9%">107 wrong</span><span class="f" style="width:7.8%">16</span></div>
+      <div class="legend"><span>44% hit rate</span><span>16 flat</span></div>
+      <p class="small" style="margin-top:calc(var(--u) * 1.6)">Trading cost the testnet vaults <strong>$2,238</strong> on $836,459 traded, compared with not trading.</p>
+      <p class="small">Mainnet: <strong>3 of 9</strong> trades right; the vault is about 3% behind simply holding.</p>
+    </div>
+    <div class="card hl">
+      <h3>What Leash claims, and what it does not</h3>
+      <p class="small">It does <strong>not</strong> claim the agent beats the market.</p>
+      <p class="small">It claims the agent <strong>cannot break its owner's rules</strong>, and that anyone can check every decision it made. The record shows exactly that: every loss stayed inside the rules, and every trade is public and graded.</p>
+      <p class="tiny mute">Ten testnet trades made on 21 Nov on stale prices are listed but left out of the totals; since then the agent refreshes prices right before every trade.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" id="next">
+<div class="frame roomy">
+  <p class="kicker">Why HSK Chain &middot; what comes next</p>
+  <h2>Rule-bound agents fit a chain built for compliant finance.</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Why HSK Chain</h3>
+      <ul class="small">
+        <li>HSKSwap has the pools Leash needs: HSK, BTC and ETH against USDT.</li>
+        <li>APRO publishes prices on HSK Chain; Leash's TwapFeed reads the pools themselves.</li>
+        <li>HashKey's focus is regulated finance. An agent that can only trade inside written rules, with a public audit trail, is the kind of AI that setting can accept.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Next</h3>
+      <ol class="small">
+        <li>An external audit before any public deposits.</li>
+        <li>Open vault creation on mainnet (the factory is live; on testnet anyone can already create a vault).</li>
+        <li>More HSKSwap pairs as liquidity grows.</li>
+        <li>Alerts when the leash pulls or a stop fires.</li>
+        <li>Bring your own model: the leash stays the same.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" id="team">
+<div class="frame roomy">
+  <p class="kicker">Team</p>
+  <h2>Phant Studio</h2>
+  <div class="grid2">
+    <div>
+      <p>A one-person studio. We build with AI coding assistants (GitHub Copilot) and say so. The agent's LLM is a free open-weight model: it proposes, and code and the vault decide.</p>
+      <p class="small">Also built in November: <strong>Leash</strong> and <strong>Bell</strong> for Base's Stocks Maxxing quest, and <strong>Bell Guard</strong> on Reactive Network, which repays a stock loan within about 2 seconds of a falling price and has done so 5 times on live prices.</p>
+      <p class="tiny mute">A hackathon prototype, not a financial service: no public deposits, no personal data.</p>
+    </div>
+    <div class="card">
+      <h3>Try it</h3>
+      <ul class="small">
+        <li><a href="https://superphant.github.io/leash-hsk/" target="_blank" rel="noopener">App</a>: testnet demo vaults; switch to mainnet at the top</li>
+        <li><a href="https://superphant.github.io/leash-hsk/?net=mainnet#/vault/0xa813772199915f36e74d636db7D7cFB2ED36D7DB" target="_blank" rel="noopener">Mainnet vault</a>: click &ldquo;Try them all&rdquo;</li>
+        <li><a href="https://superphant.github.io/leash-hsk/#/record" target="_blank" rel="noopener">Track record</a>, computed in your browser</li>
+        <li><a href="https://superphant.github.io/leash-hsk/demo.mp4" target="_blank" rel="noopener">Demo video</a>, 2:44</li>
+        <li><a href="https://github.com/SuperPhant/leash-hsk" target="_blank" rel="noopener">Code, tests and docs</a></li>
+        <li><a href="https://dorahacks.io/build/51992" target="_blank" rel="noopener">DoraHacks build 51992</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+</main>
+</body>
+</html>
