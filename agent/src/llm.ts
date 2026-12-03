@@ -1,5 +1,6 @@
 // LLM step: asks an OpenAI-compatible chat endpoint to review the baseline allocation and write the
-// rationale. Default: the free, keyless Pollinations endpoint (open-weight gpt-oss model). Configure another provider
+// rationale. Default: the free, keyless Pollinations endpoint (it served the open-weight gpt-oss-20b until 27 Nov 2026
+// and a model it reports as gpt-6-luna-classic since; each rationale records the model). Configure another provider
 // with LEASH_LLM_ENDPOINT / LEASH_LLM_KEY / LEASH_MODEL. The model only proposes; every number it returns goes
 // through `leash()` and the vault's onchain checks, and the agent falls back to its rules when the model is unavailable.
 import type { Signal } from "./research.js";

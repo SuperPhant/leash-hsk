@@ -139,7 +139,11 @@ export function AboutPage() {
             involved there. One small vault (about a dollar of USDT) runs on HSK Chain mainnet with the same contracts and
             the same agent, trading the real HSKSwap pools once a day; switch the network at the top to see it.
           </li>
-          <li>The LLM is a free, keyless open-weight model (via Pollinations). It proposes; code and the vault decide.</li>
+          <li>
+            The LLM comes from Pollinations&apos; free, keyless endpoint: gpt-oss-20b (open-weight) until 27 November, and
+            since then a model it reports as gpt-6-luna-classic. Each rationale records which model answered. It proposes;
+            code and the vault decide.
+          </li>
           <li>
             The <a href="#/record">track record</a> does not flatter the agent: its graded calls are no better than a coin
             flip so far. Leash does not claim the agent beats the market; it claims the agent cannot break its owner&apos;s

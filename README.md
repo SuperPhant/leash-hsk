@@ -16,7 +16,7 @@ Nov 22, with a small vault of real USDT.
   synthetic voice
 - **Track:** HSK Chain Horizon Hackathon (Seoul), AI Agent Trading
 - **Built with:** HSKSwap (Uniswap V3) factory, pools and SwapRouter02 · APRO price feeds on HSK Chain mainnet ·
-  Solidity/Foundry · TypeScript/viem · GitHub Actions · an open-weight LLM
+  Solidity/Foundry · TypeScript/viem · GitHub Actions · a free LLM endpoint (Pollinations)
 
 ## Why it is different
 
@@ -226,8 +226,10 @@ that schedule, because GitHub's own cron trigger ran hours late for this reposit
   involved there. Their prices are real HSK Chain mainnet prices. One small vault (under a dollar of USDT) runs on
   HSK Chain **mainnet** with the same contracts and agent, trading the real pools once a day. It is there to show the
   system working with real funds, not to earn anything; the app never asks visitors to deposit real money.
-- The LLM is a free, keyless open-weight model (via Pollinations), called by the agent on GitHub Actions. It
-  proposes; code and the vault decide. The keyless endpoint does not accept browser requests, so the in-app chat
+- The LLM comes from Pollinations' free, keyless endpoint, called by the agent on GitHub Actions. It served
+  gpt-oss-20b, an open-weight model, until 27 November, and since then a model it reports as gpt-6-luna-classic;
+  each rationale records which model answered (`decision.source`). It proposes; code and the vault decide. The
+  keyless endpoint does not accept browser requests, so the in-app chat
   parses instructions in the browser and quotes the agent's LLM rationale rather than calling a model itself.
 - Leash started as an entry for Base's Stocks Maxxing builder quest (tokenized stocks on Base, built on Nov 20–21).
   This HSK Chain version was rebuilt during the hackathon: new HSKSwap desk, stop-loss and drawdown breaker, TWAP and
