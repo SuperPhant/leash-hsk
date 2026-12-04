@@ -49,11 +49,13 @@ Nov 22, with a small vault of real USDT.
   [Nov 27](https://hsk.blockscout.com/tx/0x213a45a7d2db32fd2818124cbe3bbf62456937c77539b38721be09609dca9d91). On the
   other days it found the vault on target and did not trade. On Nov 26 the model proposed 35% BTC; the agent's own
   leash lets it add at most 3 points to its rules baseline of 13.4%, so it bought up to 16.4% instead.
-- **A stop-loss on mainnet, with no AI involved:** on Dec 3, as BTC fell, the mainnet vault's BTC crossed its 12% stop
+- **Stop-losses on mainnet, with no AI involved:** on Dec 3, as BTC fell, the mainnet vault's BTC crossed its 12% stop
   at 13:20 UTC, and the daily keeper pass sold the position at 14:38 UTC, 14.1% below its average entry
   ([`stopOut`](https://hsk.blockscout.com/tx/0xe1eb3c0c42ba8707cada24adbe77f11e89048a4365c3b982b896b0c687a6db50)).
-  The vault then blocked buying BTC back for 4 hours (its cooldown). See the honest note below on why it sold below
-  the stop.
+  The vault then blocked buying BTC back for 4 hours (its cooldown). On Dec 4 ETH crossed its stop at 23:00 UTC; we
+  ran the keeper pass by hand, and it sold the position at 23:18 UTC, 12.7% below its average entry
+  ([`stopOut`](https://hsk.blockscout.com/tx/0xd4bfd52df29397e1be3d7be1be84a6d7fd7bb3dd35f2c9fd48662dcfc249847e)).
+  See the honest note below on why a stop can fill below its level.
 - **Stop-losses that fired by themselves on the testnet:** the 3% stops of the community vault
   [`0x1De2…d354`](https://superphant.github.io/leash-hsk/?net=testnet#/vault/0x1De2F712e682B7C840C23F7acE456A91EA93d354)
   have fired on three days, and each time the keeper, not the AI, sold. On Nov 25 BTC, ETH and HSK fell through them:
@@ -257,11 +259,13 @@ that schedule, because GitHub's own cron trigger ran hours late for this reposit
   right before trading, and `tick.yml` keeps the keeper on time.
 - On mainnet the keeper pass runs once a day, right before the agent (14:29 UTC), so a stop can fill below its level.
   On Dec 3 the vault's BTC crossed its 12% stop at 13:20 UTC and was sold at the 14:38 UTC pass, 14.1% below entry.
-  `stopOut` is permissionless, so anyone could have sold it sooner; a production deployment would run the keeper
-  continuously.
-- The track record does not flatter the agent. As of Dec 4 its graded calls are no better than a coin flip (90 right,
-  107 wrong, 16 flat on the testnet; 3 right and 6 wrong among the agent's mainnet trades), and against simply holding
-  their first allocation the four testnet vaults are 1.0% to 3.6% behind (mainnet about 3.4%). Leash's claim is not
+  On Dec 4 ETH crossed its stop at 23:00 UTC, long before the next daily pass, so we ran the keeper pass by hand; it sold
+  at 23:18 UTC, 12.7% below entry. `stopOut` is permissionless, so anyone could have sold them sooner; a production
+  deployment would run the keeper continuously.
+- The track record does not flatter the agent. As of Dec 5 its graded calls are no better than a coin flip (97 right,
+  110 wrong, 16 flat on the testnet; 3 right and 6 wrong among the agent's mainnet trades), and against simply holding
+  their first allocation three of the four testnet vaults are 0.4% to 1.5% behind and one is 1.0% ahead (the mainnet
+  vault is about 2% behind). Leash's claim is not
   that the agent beats the market; it is that the agent cannot break its owner's rules, and that anyone can check every
   decision it made.
 - This is a hackathon prototype, not a financial service. The mainnet vault holds under a dollar of our own USDT; the
