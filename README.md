@@ -270,10 +270,11 @@ that schedule, because GitHub's own cron trigger ran hours late for this reposit
   at 23:18 UTC, 12.7% below entry. On Dec 5 HSK crossed its stop at 05:19 UTC and waited 9.5 hours for the 14:50 UTC
   pass, so it sold 15.7% below entry against its 12% stop. `stopOut` is permissionless, so anyone could have sold them
   sooner; a production deployment would run the keeper continuously.
-- The track record does not flatter the agent. As of Dec 6 its graded calls are no better than a coin flip (100 right,
-  111 wrong, 16 flat on the testnet; 3 right and 6 wrong among the agent's mainnet trades). Against simply holding
-  their first allocation, all four testnet vaults are now 1.3% to 5.0% ahead and the mainnet vault about 1.1% ahead,
-  but this moves from day to day: on Dec 5 three of the testnet vaults and the mainnet vault were behind. Leash's claim is not
+- The track record does not flatter the agent. As of Dec 7 its graded calls are no better than a coin flip (108 right,
+  116 wrong, 16 flat on the testnet; 3 right and 6 wrong among the agent's mainnet trades, while the two mainnet
+  stop-loss sales of Dec 4–5 were both right). Against simply holding their first allocation, three testnet vaults are
+  1.9% to 3.1% ahead and one is 0.1% behind, and the mainnet vault is 0.9% behind; this moves from day to day (on Dec 5
+  three of the testnet vaults and the mainnet vault were behind, on Dec 6 all of them were ahead). Leash's claim is not
   that the agent beats the market; it is that the agent cannot break its owner's rules, and that anyone can check every
   decision it made.
 - This is a hackathon prototype, not a financial service. The mainnet vault holds under a dollar of our own USDT; the
