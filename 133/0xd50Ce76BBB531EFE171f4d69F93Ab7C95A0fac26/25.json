@@ -1,0 +1,140 @@
+{
+  "schema": "leash-hsk.rationale/v1",
+  "chainId": 133,
+  "vault": "0xd50Ce76BBB531EFE171f4d69F93Ab7C95A0fac26",
+  "epoch": 25,
+  "agent": "0x447406ff8B4f98e4328974e26be1B92606D07f3d",
+  "createdAt": "2026-12-13T00:36:08.694Z",
+  "profile": {
+    "id": "momentum",
+    "name": "HSK Momentum",
+    "style": "Aggressive. Concentrate in whichever of HSK, BTC and ETH has the strongest risk-adjusted trend, rotate quickly out of laggards, accept larger swings within the caps."
+  },
+  "mandate": {
+    "caps": {
+      "HSK": "50.0%",
+      "BTC": "50.0%",
+      "ETH": "50.0%"
+    },
+    "minCash": "5.0%",
+    "maxTurnoverPerWindow": "80% per 24h",
+    "maxSlippage": "1.5%",
+    "maxOracleAge": "30.0h",
+    "tradeEvery": "2h at most",
+    "stopLoss": "15% below average entry",
+    "drawdownBreaker": "30% below high-water mark",
+    "expiry": "2027-11-21T06:22:10.000Z"
+  },
+  "risk": {
+    "nav": "$98,315.37",
+    "pnl": "-$1,684.63",
+    "drawdownFromPeak": "2.18%",
+    "breakerTripped": false,
+    "reentryBlocked": []
+  },
+  "market": {
+    "asOf": "2026-12-13T00:34:25.000Z",
+    "source": "HSK Chain mainnet: APRO HSK/USD and BTC/USD feeds, HSKSwap WETH/USDT 30-min TWAP (mirrored to testnet by the keeper); HSKSwap pool depth; CoinGecko daily closes",
+    "signals": [
+      {
+        "ticker": "HSK",
+        "price": 0.06806276,
+        "updatedAt": 1797068769,
+        "ageHours": 14.804444444444444,
+        "stale": false,
+        "ret1d": -0.0038856437264076504,
+        "ret7d": 0.019300051976402166,
+        "ret30d": -0.1801558480234906,
+        "vol30d": 0.514130319562876,
+        "maxDrawdown30d": -0.2321356699328302,
+        "mainnetPoolTwap": 0.067383,
+        "mainnetPoolUsdtDepth": 383225.164608,
+        "aproVsPoolBps": -100,
+        "closes": 32,
+        "historySource": "coingecko daily"
+      },
+      {
+        "ticker": "BTC",
+        "price": 47262.6600744,
+        "updatedAt": 1797033991,
+        "ageHours": 24.465,
+        "stale": false,
+        "ret1d": -0.0073758962316505805,
+        "ret7d": 0.018515881761579367,
+        "ret30d": -0.30815262780810093,
+        "vol30d": 0.8637174899807334,
+        "maxDrawdown30d": -0.3699304802131408,
+        "mainnetPoolTwap": 47622.56090574,
+        "mainnetPoolUsdtDepth": 39828.973501,
+        "aproVsPoolBps": -124,
+        "closes": 32,
+        "historySource": "coingecko daily"
+      },
+      {
+        "ticker": "ETH",
+        "price": 1444.81832079,
+        "updatedAt": 1797085846,
+        "ageHours": 10.060833333333333,
+        "stale": false,
+        "ret1d": -0.009054784307233277,
+        "ret7d": 0.009457022458639885,
+        "ret30d": -0.25227433676197086,
+        "vol30d": 0.7884112967829736,
+        "maxDrawdown30d": -0.31246535581857304,
+        "mainnetPoolTwap": 1449.01416516,
+        "mainnetPoolUsdtDepth": 38604.26359,
+        "aproVsPoolBps": null,
+        "closes": 32,
+        "historySource": "coingecko daily"
+      }
+    ]
+  },
+  "decision": {
+    "source": "llm:gpt-6-luna-classic",
+    "summary": "All assets have negative 30-day trends despite weakly positive 7-day returns. Favor cash over rotating into laggards; retain the 5% minimum cash.",
+    "perAsset": {
+      "HSK": "No baseline allocation; 30-day trend is -18%.",
+      "BTC": "Cut current weight; 30-day trend is -30.8%.",
+      "ETH": "Cut current weight; 30-day trend is -25.2%."
+    },
+    "risks": [
+      "High volatility and recent drawdowns",
+      "Oracle ages are 10–24 hours"
+    ],
+    "current": {
+      "HSK": "0.0%",
+      "BTC": "14.9%",
+      "ETH": "12.0%"
+    },
+    "baseline": {},
+    "proposed": {
+      "BTC": "0.0%",
+      "ETH": "0.0%"
+    },
+    "final": {
+      "BTC": "0.0%",
+      "ETH": "0.0%"
+    },
+    "frozen": []
+  },
+  "leashCorrections": [],
+  "trades": [
+    {
+      "ticker": "BTC",
+      "side": "sell",
+      "venue": "HSKSwap (Uniswap V3) 0.3% pool",
+      "amountIn": "31100924",
+      "minAmountOut": "14478637130",
+      "notionalUsd": 14699.12399
+    },
+    {
+      "ticker": "ETH",
+      "side": "sell",
+      "venue": "HSKSwap (Uniswap V3) 0.3% pool",
+      "amountIn": "8178244343232848105",
+      "minAmountOut": "11638836099",
+      "notionalUsd": 11816.077258
+    }
+  ],
+  "disclaimer": "Testnet demonstration on mirrored HSK Chain mainnet prices. Not investment advice."
+}
