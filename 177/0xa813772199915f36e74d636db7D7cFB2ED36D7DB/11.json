@@ -1,0 +1,131 @@
+{
+  "schema": "leash-hsk.rationale/v1",
+  "chainId": 177,
+  "vault": "0xa813772199915f36e74d636db7D7cFB2ED36D7DB",
+  "epoch": 11,
+  "agent": "0x1867b82dc712242cF301Ea53D58d1F4A1558E418",
+  "createdAt": "2026-12-27T15:20:39.936Z",
+  "profile": {
+    "id": "balanced",
+    "name": "Balanced Trio",
+    "style": "Diversified across BTC, ETH and HSK, sized by inverse volatility with a moderate tilt toward the stronger recent trend. Cut a coin whose volatility spikes."
+  },
+  "mandate": {
+    "caps": {
+      "BTC": "40.0%",
+      "ETH": "35.0%",
+      "HSK": "25.0%"
+    },
+    "minCash": "15.0%",
+    "maxTurnoverPerWindow": "50% per 24h",
+    "maxSlippage": "1.2%",
+    "maxOracleAge": "30.0h",
+    "tradeEvery": "4h at most",
+    "stopLoss": "12% below average entry",
+    "drawdownBreaker": "20% below high-water mark",
+    "expiry": "2027-05-21T09:29:19.000Z"
+  },
+  "risk": {
+    "nav": "$0.82",
+    "pnl": "-$0.07",
+    "drawdownFromPeak": "8.18%",
+    "breakerTripped": false,
+    "reentryBlocked": []
+  },
+  "market": {
+    "asOf": "2026-12-27T15:19:29.000Z",
+    "source": "HSK Chain mainnet: HSKSwap 30-min TWAPs read by the vault's own feeds, APRO HSK/USD and BTC/USD feeds for comparison; HSKSwap pool depth; CoinGecko daily closes",
+    "signals": [
+      {
+        "ticker": "HSK",
+        "price": 0.06064262,
+        "updatedAt": 1798384769,
+        "ageHours": 0,
+        "stale": false,
+        "ret1d": 0.006673128584840482,
+        "ret7d": -0.06420461595623383,
+        "ret30d": -0.2389131689837084,
+        "vol30d": 0.5453544641872281,
+        "maxDrawdown30d": -0.2614557730987389,
+        "mainnetPoolTwap": 0.06064263,
+        "mainnetPoolUsdtDepth": 362252.72315,
+        "aproVsPoolBps": 682,
+        "closes": 32,
+        "historySource": "coingecko daily"
+      },
+      {
+        "ticker": "BTC",
+        "price": 48779.26951768,
+        "updatedAt": 1798384769,
+        "ageHours": 0,
+        "stale": false,
+        "ret1d": -0.010625936187724672,
+        "ret7d": 0.05090501473319242,
+        "ret30d": -0.18526959005676358,
+        "vol30d": 0.9053470847666266,
+        "maxDrawdown30d": -0.28217872827745005,
+        "mainnetPoolTwap": 48779.26951765,
+        "mainnetPoolUsdtDepth": 40323.817674,
+        "aproVsPoolBps": -207,
+        "closes": 32,
+        "historySource": "coingecko daily"
+      },
+      {
+        "ticker": "ETH",
+        "price": 1577.24428266,
+        "updatedAt": 1798384771,
+        "ageHours": -0.0005555555555555556,
+        "stale": false,
+        "ret1d": -0.000490118640016135,
+        "ret7d": 0.023712272497942388,
+        "ret30d": -0.05048720760017478,
+        "vol30d": 0.7746386835206515,
+        "maxDrawdown30d": -0.20145544156269823,
+        "mainnetPoolTwap": 1577.24428267,
+        "mainnetPoolUsdtDepth": 40292.147624,
+        "aproVsPoolBps": null,
+        "closes": 32,
+        "historySource": "coingecko daily"
+      }
+    ]
+  },
+  "decision": {
+    "source": "rules:inverse-vol+trend",
+    "summary": "Rules-based rebalance toward an inverse-volatility allocation with a balanced trend tilt.",
+    "perAsset": {},
+    "risks": [],
+    "current": {
+      "BTC": "25.4%",
+      "ETH": "34.7%",
+      "HSK": "0.0%"
+    },
+    "baseline": {
+      "BTC": "24.1%",
+      "ETH": "34.7%",
+      "HSK": "12.6%"
+    },
+    "proposed": {
+      "BTC": "24.1%",
+      "ETH": "34.7%",
+      "HSK": "12.6%"
+    },
+    "final": {
+      "BTC": "24.1%",
+      "ETH": "34.7%",
+      "HSK": "12.6%"
+    },
+    "frozen": []
+  },
+  "leashCorrections": [],
+  "trades": [
+    {
+      "ticker": "HSK",
+      "side": "buy",
+      "venue": "HSKSwap (Uniswap V3) 0.3% pool",
+      "amountIn": "102644",
+      "minAmountOut": "1672293710265156749",
+      "notionalUsd": 0.102644
+    }
+  ],
+  "disclaimer": "Live on HSK Chain mainnet with a small demonstration balance. Not investment advice."
+}
