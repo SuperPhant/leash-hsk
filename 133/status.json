@@ -1,24 +1,24 @@
 {
  "latest": {
-  "at": "2026-12-31T17:12:15.427Z",
+  "at": "2026-12-31T21:13:25.096Z",
   "agent": "0x447406ff8B4f98e4328974e26be1B92606D07f3d",
   "research": {
-   "asOf": "2026-12-31T17:12:10.000Z",
+   "asOf": "2026-12-31T21:13:19.000Z",
    "signals": [
     {
      "ticker": "HSK",
      "price": 0.06806276,
      "updatedAt": 1797068769,
-     "ageHours": 463.43361111111113,
+     "ageHours": 467.4527777777778,
      "stale": true,
      "ret1d": 0.20750116813605413,
      "ret7d": 0.12829071251250612,
      "ret30d": -0.15624487914274054,
      "vol30d": 0.8905947210329084,
      "maxDrawdown30d": -0.30635975100964874,
-     "mainnetPoolTwap": 0.05813106,
-     "mainnetPoolUsdtDepth": 355998.921007,
-     "aproVsPoolBps": 151,
+     "mainnetPoolTwap": 0.05819504,
+     "mainnetPoolUsdtDepth": 356193.921007,
+     "aproVsPoolBps": 162,
      "closes": 32,
      "historySource": "coingecko daily"
     },
@@ -26,16 +26,16 @@
      "ticker": "BTC",
      "price": 47262.6600744,
      "updatedAt": 1797033991,
-     "ageHours": 473.0941666666667,
+     "ageHours": 477.11333333333334,
      "stale": true,
      "ret1d": -0.05402838314359537,
      "ret7d": -0.03941504604682611,
      "ret30d": -0.20743884097443388,
      "vol30d": 0.9345935897661938,
      "maxDrawdown30d": -0.27820983508708885,
-     "mainnetPoolTwap": 51223.73366582,
-     "mainnetPoolUsdtDepth": 41323.817674,
-     "aproVsPoolBps": 298,
+     "mainnetPoolTwap": 49979.06424881,
+     "mainnetPoolUsdtDepth": 40819.713976,
+     "aproVsPoolBps": 48,
      "closes": 32,
      "historySource": "coingecko daily"
     },
@@ -43,7 +43,7 @@
      "ticker": "ETH",
      "price": 1444.81832079,
      "updatedAt": 1797085846,
-     "ageHours": 458.69,
+     "ageHours": 462.70916666666665,
      "stale": true,
      "ret1d": -0.09448485970080178,
      "ret7d": -0.07421518877646649,
@@ -63,7 +63,7 @@
     "vault": "0xc6c761dB028dC29e18E5d487982A39800e2e14A2",
     "name": "Steady BTC",
     "status": "waiting",
-    "at": "2026-12-31T17:12:13.771Z",
+    "at": "2026-12-31T21:13:23.632Z",
     "epoch": 37,
     "nav": "$95,685.33",
     "pnl": "-$4,314.67",
@@ -73,7 +73,7 @@
     "vault": "0x9b2D36C0f4c492397AaB3F85addD1Fe68680f6b5",
     "name": "Balanced Trio",
     "status": "waiting",
-    "at": "2026-12-31T17:12:14.340Z",
+    "at": "2026-12-31T21:13:24.236Z",
     "epoch": 46,
     "nav": "$95,793.84",
     "pnl": "-$4,206.16",
@@ -83,7 +83,7 @@
     "vault": "0xd50Ce76BBB531EFE171f4d69F93Ab7C95A0fac26",
     "name": "HSK Momentum",
     "status": "waiting",
-    "at": "2026-12-31T17:12:14.855Z",
+    "at": "2026-12-31T21:13:24.522Z",
     "epoch": 25,
     "nav": "$98,220.43",
     "pnl": "-$1,779.57",
@@ -93,7 +93,7 @@
     "vault": "0x1De2F712e682B7C840C23F7acE456A91EA93d354",
     "name": "Balanced Trio",
     "status": "waiting",
-    "at": "2026-12-31T17:12:15.144Z",
+    "at": "2026-12-31T21:13:24.807Z",
     "epoch": 32,
     "nav": "$9,296.08",
     "pnl": "-$703.92",
@@ -102,6 +102,108 @@
   ]
  },
  "history": [
+  {
+   "at": "2026-12-31T21:13:25.096Z",
+   "agent": "0x447406ff8B4f98e4328974e26be1B92606D07f3d",
+   "research": {
+    "asOf": "2026-12-31T21:13:19.000Z",
+    "signals": [
+     {
+      "ticker": "HSK",
+      "price": 0.06806276,
+      "updatedAt": 1797068769,
+      "ageHours": 467.4527777777778,
+      "stale": true,
+      "ret1d": 0.20750116813605413,
+      "ret7d": 0.12829071251250612,
+      "ret30d": -0.15624487914274054,
+      "vol30d": 0.8905947210329084,
+      "maxDrawdown30d": -0.30635975100964874,
+      "mainnetPoolTwap": 0.05819504,
+      "mainnetPoolUsdtDepth": 356193.921007,
+      "aproVsPoolBps": 162,
+      "closes": 32,
+      "historySource": "coingecko daily"
+     },
+     {
+      "ticker": "BTC",
+      "price": 47262.6600744,
+      "updatedAt": 1797033991,
+      "ageHours": 477.11333333333334,
+      "stale": true,
+      "ret1d": -0.05402838314359537,
+      "ret7d": -0.03941504604682611,
+      "ret30d": -0.20743884097443388,
+      "vol30d": 0.9345935897661938,
+      "maxDrawdown30d": -0.27820983508708885,
+      "mainnetPoolTwap": 49979.06424881,
+      "mainnetPoolUsdtDepth": 40819.713976,
+      "aproVsPoolBps": 48,
+      "closes": 32,
+      "historySource": "coingecko daily"
+     },
+     {
+      "ticker": "ETH",
+      "price": 1444.81832079,
+      "updatedAt": 1797085846,
+      "ageHours": 462.70916666666665,
+      "stale": true,
+      "ret1d": -0.09448485970080178,
+      "ret7d": -0.07421518877646649,
+      "ret30d": -0.13060706818737589,
+      "vol30d": 0.8603695230435838,
+      "maxDrawdown30d": -0.20059215643457484,
+      "mainnetPoolTwap": 1613.45535823,
+      "mainnetPoolUsdtDepth": 40756.848307,
+      "aproVsPoolBps": null,
+      "closes": 32,
+      "historySource": "coingecko daily"
+     }
+    ]
+   },
+   "vaults": [
+    {
+     "vault": "0xc6c761dB028dC29e18E5d487982A39800e2e14A2",
+     "name": "Steady BTC",
+     "status": "waiting",
+     "at": "2026-12-31T21:13:23.632Z",
+     "epoch": 37,
+     "nav": "$95,685.33",
+     "pnl": "-$4,314.67",
+     "detail": "every asset is frozen (stale oracle or re-entry blocked after a stop-loss)"
+    },
+    {
+     "vault": "0x9b2D36C0f4c492397AaB3F85addD1Fe68680f6b5",
+     "name": "Balanced Trio",
+     "status": "waiting",
+     "at": "2026-12-31T21:13:24.236Z",
+     "epoch": 46,
+     "nav": "$95,793.84",
+     "pnl": "-$4,206.16",
+     "detail": "every asset is frozen (stale oracle or re-entry blocked after a stop-loss)"
+    },
+    {
+     "vault": "0xd50Ce76BBB531EFE171f4d69F93Ab7C95A0fac26",
+     "name": "HSK Momentum",
+     "status": "waiting",
+     "at": "2026-12-31T21:13:24.522Z",
+     "epoch": 25,
+     "nav": "$98,220.43",
+     "pnl": "-$1,779.57",
+     "detail": "every asset is frozen (stale oracle or re-entry blocked after a stop-loss)"
+    },
+    {
+     "vault": "0x1De2F712e682B7C840C23F7acE456A91EA93d354",
+     "name": "Balanced Trio",
+     "status": "waiting",
+     "at": "2026-12-31T21:13:24.807Z",
+     "epoch": 32,
+     "nav": "$9,296.08",
+     "pnl": "-$703.92",
+     "detail": "every asset is frozen (stale oracle or re-entry blocked after a stop-loss)"
+    }
+   ]
+  },
   {
    "at": "2026-12-31T17:12:15.427Z",
    "agent": "0x447406ff8B4f98e4328974e26be1B92606D07f3d",
@@ -20507,110 +20609,6 @@
      "name": "Balanced Trio",
      "status": "on-target",
      "at": "2026-11-28T12:39:38.509Z",
-     "epoch": 18,
-     "nav": "$9,632.87",
-     "pnl": "-$367.13",
-     "detail": "portfolio already within tolerance of targets"
-    }
-   ]
-  },
-  {
-   "at": "2026-11-28T08:40:10.071Z",
-   "agent": "0x447406ff8B4f98e4328974e26be1B92606D07f3d",
-   "research": {
-    "asOf": "2026-11-28T08:37:39.000Z",
-    "signals": [
-     {
-      "ticker": "HSK",
-      "price": 0.079928,
-      "updatedAt": 1795834073,
-      "ageHours": 5.829444444444444,
-      "stale": false,
-      "ret1d": 0.0031253304931442294,
-      "ret7d": -0.0047122121954505936,
-      "ret30d": -0.07887203284256561,
-      "vol30d": 0.24167198535876172,
-      "maxDrawdown30d": -0.11522181002862086,
-      "mainnetPoolTwap": 0.07938303,
-      "mainnetPoolUsdtDepth": 415877.061748,
-      "aproVsPoolBps": -68,
-      "closes": 32,
-      "historySource": "coingecko daily"
-     },
-     {
-      "ticker": "BTC",
-      "price": 59263.97669736,
-      "updatedAt": 1795849743,
-      "ageHours": 1.4766666666666666,
-      "stale": false,
-      "ret1d": -0.010149916000567027,
-      "ret7d": -0.0142599206623365,
-      "ret30d": -0.2386320754255138,
-      "vol30d": 0.458532837079746,
-      "maxDrawdown30d": -0.2688221962234647,
-      "mainnetPoolTwap": 59115.65671001,
-      "mainnetPoolUsdtDepth": 44348.394055,
-      "aproVsPoolBps": -25,
-      "closes": 32,
-      "historySource": "coingecko daily"
-     },
-     {
-      "ticker": "ETH",
-      "price": 1670.42206759,
-      "updatedAt": 1795855030,
-      "ageHours": 0.008055555555555555,
-      "stale": false,
-      "ret1d": 0.005606512143291553,
-      "ret7d": -0.0073862318113741,
-      "ret30d": -0.2574174923114886,
-      "vol30d": 0.6509355677379661,
-      "maxDrawdown30d": -0.33163235911171596,
-      "mainnetPoolTwap": 1670.42206759,
-      "mainnetPoolUsdtDepth": 41427.575916,
-      "aproVsPoolBps": null,
-      "closes": 32,
-      "historySource": "coingecko daily"
-     }
-    ]
-   },
-   "vaults": [
-    {
-     "vault": "0xc6c761dB028dC29e18E5d487982A39800e2e14A2",
-     "name": "Steady BTC",
-     "status": "rebalanced",
-     "at": "2026-11-28T08:37:43.570Z",
-     "epoch": 22,
-     "nav": "$99,889.09",
-     "pnl": "-$110.91",
-     "tx": "0xf029c292c244171286f4447c1320f85169a45ee96f6da4515d99d1f7264db03b",
-     "note": "https://raw.githubusercontent.com/SuperPhant/leash-hsk/notes/133/0xc6c761dB028dC29e18E5d487982A39800e2e14A2/22.json",
-     "detail": "sell BTC $2,117.64, sell ETH $2,235.96"
-    },
-    {
-     "vault": "0x9b2D36C0f4c492397AaB3F85addD1Fe68680f6b5",
-     "name": "Balanced Trio",
-     "status": "on-target",
-     "at": "2026-11-28T08:37:52.947Z",
-     "epoch": 23,
-     "nav": "$101,652.75",
-     "pnl": "+$1,652.75",
-     "detail": "portfolio already within tolerance of targets"
-    },
-    {
-     "vault": "0xd50Ce76BBB531EFE171f4d69F93Ab7C95A0fac26",
-     "name": "HSK Momentum",
-     "status": "on-target",
-     "at": "2026-11-28T08:38:36.639Z",
-     "epoch": 20,
-     "nav": "$98,457.84",
-     "pnl": "-$1,542.16",
-     "detail": "portfolio already within tolerance of targets"
-    },
-    {
-     "vault": "0x1De2F712e682B7C840C23F7acE456A91EA93d354",
-     "name": "Balanced Trio",
-     "status": "on-target",
-     "at": "2026-11-28T08:39:23.538Z",
      "epoch": 18,
      "nav": "$9,632.87",
      "pnl": "-$367.13",
